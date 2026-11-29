@@ -330,8 +330,6 @@
       border-radius: 26px;
       padding: 26px;
       box-shadow: var(--shadow);
-      animation: swing .7s cubic-bezier(.2, .8, .2, 1) both;
-      transform-origin: 50% 0;
       transition: border-color .3s, box-shadow .3s, transform .3s
     }
 
@@ -1394,6 +1392,18 @@
       transition: background-color .55s ease, color .55s ease, border-color .55s ease, fill .55s ease, stroke .55s ease, box-shadow .55s ease !important
     }
     html { overflow-anchor: auto }
+
+    /* Section switching: instant, no animation, no layout shift */
+    html { scrollbar-gutter: stable; overflow-y: scroll; scroll-behavior: auto !important }
+    .view > .card { animation: none !important }
+    html.vtsec { overflow-anchor: none }
+    /* Smooth section crossfade: opacity only, viewport-sized snapshots, never moves or resizes anything */
+    html.vtsec::view-transition-group(root) { animation: none }
+    html.vtsec::view-transition-old(root), html.vtsec::view-transition-new(root) { animation-duration: .22s; animation-timing-function: ease; mix-blend-mode: normal }
+    /* fallback for browsers without View Transitions */
+    .view.vin { animation: vfade .22s ease both }
+    @keyframes vfade { from { opacity: 0 } to { opacity: 1 } }
+    @media (prefers-reduced-motion: reduce) { .view.vin { animation: none } }
 
     /* section-change loader: appears instantly, fades out; paused while hidden */
     #boot.navin { transition: none }
@@ -3027,16 +3037,25 @@ function snap(){$('rShortBtn').hidden=!S.habits.some(x=>x.win);const r=rstats(),
 $('repSnap').innerHTML=[[r.all+'%','Overall'],[r.perfect,'Perfect days'],[r.best,'Best streak'],[r.wn,'Writing days'],[gd+'/'+gs.length,'Goals done']].map(a=>'<div class="stat"><b>'+a[0]+'</b><span>'+a[1]+'</span></div>').join('')}
 const NV=$('nav');
 function navHint(){const m=NV.scrollWidth-NV.clientWidth;NV.classList.toggle('fadeL',NV.scrollLeft>4);NV.classList.toggle('fadeR',m>4&&NV.scrollLeft<m-4)}
-function navReveal(){const b=NV.querySelector('button.on');if(b){const l=b.offsetLeft-(NV.clientWidth-b.offsetWidth)/2;try{NV.scrollTo({left:Math.max(0,l),behavior:'smooth'})}catch(e){NV.scrollLeft=Math.max(0,l)}}navHint()}
+function navReveal(){const b=NV.querySelector('button.on');if(b){const l=b.offsetLeft-(NV.clientWidth-b.offsetWidth)/2;try{NV.scrollTo({left:Math.max(0,l),behavior:'auto'})}catch(e){NV.scrollLeft=Math.max(0,l)}}navHint()}
 NV.addEventListener('scroll',navHint,{passive:true});window.addEventListener('resize',navHint);
-function show(v,push){if(v==='main')v='tracker';if(!V.includes(v))v='dashboard';
-const cv=V.find(n=>!$('v-'+n).hidden);if(cv&&cv!==v&&window.__navLoad)window.__navLoad();
+let ready=false;const POS={};
+function show(v,push,restore){if(v==='main')v='tracker';if(!V.includes(v))v='dashboard';
+const cv=V.find(n=>!$('v-'+n).hidden);
+if(cv&&cv!==v)POS[cv]=window.scrollY;
+function apply(){
 V.forEach(n=>{$('v-'+n).hidden=n!==v});
 document.querySelectorAll('#nav button').forEach(b=>{const on=b.dataset.go===v;b.classList.toggle('on',on);b.setAttribute('aria-current',on?'page':'false')});
 if(push!==false){try{history.replaceState(null,'','#'+v)}catch(e){}}
 navReveal();if(v==='reports')snap();if(v==='dashboard')$('qGoals').textContent=$('gSum').textContent;
-window.scrollTo({top:0})}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t)show(t.dataset.go)});
+/* section is visible now, so its full height exists: restore where the user left it (navbar clicks) or open at top */
+window.scrollTo({top:restore?(POS[v]||0):0,left:0,behavior:'instant'})}
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!ready||reduce||cv===v){apply();return}
+const R=document.documentElement;R.classList.add('vtsec');
+if(document.startViewTransition){try{const t=document.startViewTransition(apply);t.finished.finally(()=>R.classList.remove('vtsec'));return}catch(x){}}
+apply();R.classList.remove('vtsec');const nv=$('v-'+v);nv.classList.remove('vin');void nv.offsetWidth;nv.classList.add('vin')}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t)show(t.dataset.go,undefined,!!t.closest('#nav'))});
 $('grid').addEventListener('click',e=>{if(e.target.closest('.cell'))show('tracker')});
 $('qToday').onclick=()=>{go(Math.min(N,Math.max(1,todayIdx())));show('tracker')};
 $('qGoal').onclick=()=>{show('goals');$('gAdd').click()};
@@ -3047,7 +3066,7 @@ RSEL=S.habits.map(x=>x.id);RG=g?G().map(x=>x.id):[];RHAB=h;showReport();$('modal
 $('rShortBtn').onclick=()=>{RSEL=S.habits.filter(x=>x.win).map(x=>x.id);RG=[];RHAB=true;showReport();$('modal').scrollTop=0};
 $('rGoalsBtn').onclick=()=>rep(false,true);$('rBothBtn').onclick=()=>rep(true,true);
 window.addEventListener('hashchange',()=>show(location.hash.slice(1),false));
-show(location.hash.slice(1)||'dashboard',false)})();
+show(location.hash.slice(1)||'dashboard',false);ready=true})();
 </script>
 <script>document.addEventListener('click',e=>{const b=e.target.closest('.sf-cp');if(!b)return;copyText(b.dataset.copy,b.dataset.copy.includes('@')?'Email copied':'Number copied');const o=b.textContent;b.textContent='✓ Copied';setTimeout(()=>{b.textContent=o},1500)})</script>
 <script>
