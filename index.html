@@ -2802,7 +2802,12 @@
     const KEY = "journey90:v2";
     let S = { day: 1, days: {}, theme: "", habits: null, cfg: { start: new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10), n: 60 } };
     try { const r = localStorage.getItem(KEY); if (r) S = Object.assign(S, JSON.parse(r)) } catch (e) { }
-    S.cfg = Object.assign({ start: new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10), n: 60, rest: 0 }, S.cfg); if (!(S.cfg.rest >= -1 && S.cfg.rest <= 6)) S.cfg.rest = 0; N = S.cfg.n;
+    S.cfg = Object.assign({ start: new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10), n: 60, rest: 0 }, S.cfg); if (!(S.cfg.rest >= -1 && S.cfg.rest <= 6)) S.cfg.rest = 0;
+    S.cfg.rest = Math.round(S.cfg.rest);
+    /* harden against corrupted saved data: valid length (1-366) and a real start date */
+    S.cfg.n = Math.round(+S.cfg.n); if (!(S.cfg.n >= 1 && S.cfg.n <= 366)) S.cfg.n = 60;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(S.cfg.start)) || isNaN(new Date(S.cfg.start + "T00:00:00").getTime())) S.cfg.start = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+    N = S.cfg.n; if (!(S.day >= 1 && S.day <= N)) S.day = 1;
     if (!Array.isArray(S.habits) || !S.habits.length) S.habits = DEF.filter(h => h.id === "namaz").map(h => Object.assign({}, h));
     if (!S.habits.some(h => h.id === "namaz")) S.habits.splice(Math.min(3, S.habits.length), 0, Object.assign({}, DEF[3]));
     S.habits.forEach(h => { if (h.id === "namaz") h.locked = true; else if (h.id === "writing" && h.locked) { delete h.locked; h.mand = true } });
@@ -3627,7 +3632,7 @@ window.scrollTo({top:restore?(POS[v]||0):0,left:0,behavior:'instant'})}
 const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!ready||reduce||cv===v){apply();return}
 const R=document.documentElement;R.classList.add('vtsec');
-if(document.startViewTransition){try{const t=document.startViewTransition(apply);t.finished.finally(()=>R.classList.remove('vtsec'));return}catch(x){}}
+if(document.startViewTransition){try{const id=window.__vtN=(window.__vtN||0)+1,t=document.startViewTransition(apply);t.ready.catch(()=>{});t.updateCallbackDone.catch(()=>{});t.finished.catch(()=>{}).then(()=>{if(id===window.__vtN)R.classList.remove('vtsec')});return}catch(x){}}
 apply();R.classList.remove('vtsec');const nv=$('v-'+v);nv.classList.remove('vin');void nv.offsetWidth;nv.classList.add('vin')}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t)show(t.dataset.go,undefined,!!t.closest('#nav'))});
 $('grid').addEventListener('click',e=>{if(e.target.closest('.cell'))show('tracker')});
@@ -3733,7 +3738,7 @@ function wipeFx(){
 function swap(fn){var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
  if(rm){fn();return}
  var f2=function(){fn();wipeFx()};
- if(document.startViewTransition){try{document.startViewTransition(f2);return}catch(x){}}
+ if(document.startViewTransition){try{var vt=document.startViewTransition(f2);vt.ready.catch(function(){});vt.updateCallbackDone.catch(function(){});vt.finished.catch(function(){});return}catch(x){}}
  root.classList.add("tswap");f2();setTimeout(function(){root.classList.remove("tswap")},700)}
 menu.addEventListener("click",function(e){var o=e.target.closest(".topt");if(!o)return;var k=o.dataset.k;
  var top0=o.getBoundingClientRect().top,sy0=window.scrollY;
