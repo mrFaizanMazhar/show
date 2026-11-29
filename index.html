@@ -8,7 +8,7 @@
   <title>Journey Tracker . Spider-Verse Command Center</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Bebas+Neue&family=Bangers&family=Playfair+Display:wght@600;700&family=Dancing+Script:wght@600;700&family=Orbitron:wght@600;700&family=Oswald:wght@500;600&family=Cinzel:wght@600;700&family=Teko:wght@500;600&family=Rajdhani:wght@600;700&family=Marcellus&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bangers&family=Rubik:wght@400;500;600&family=Playfair+Display:wght@400;600;700&family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&family=Oswald:wght@400;500;600&family=Teko:wght@500;600&family=Barlow:wght@400;500;600&family=Orbitron:wght@400;600;700&family=Rajdhani:wght@500;600;700&family=Exo+2:wght@400;500;600&family=Anton&family=Poppins:wght@400;500;600&family=Marcellus&family=Cinzel:wght@400;600;700&family=Raleway:wght@400;500;600&family=Staatliches&family=Saira:wght@400;500;600&family=Audiowide&family=Titillium+Web:wght@400;600&family=Philosopher:wght@400;700&family=Nunito:wght@400;500;600;700&family=Cormorant+SC:wght@500;600;700&family=Lora:wght@400;500;600&family=Russo+One&family=Kanit:wght@400;500;600&family=Bungee&family=Chakra+Petch:wght@400;500;600&display=swap"
     rel="stylesheet">
   <script>try{var gv=localStorage.getItem("journey90:gender");if(["girl","bat","iron","super","panther","thor","lantern","aqua","wonder","flash","hulk"].indexOf(gv)>-1)document.documentElement.setAttribute("data-gender",gv)}catch(e){}window.themeKey=function(){return document.documentElement.getAttribute("data-gender")||"boy"};window.isG=function(){return document.documentElement.getAttribute("data-gender")==="girl"}</script>
   <style>
@@ -88,7 +88,7 @@
     body {
       margin: 0;
       color: var(--text);
-      font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-family: var(--body, Inter, system-ui, -apple-system, "Segoe UI", sans-serif);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
       background-color: var(--bg);
@@ -642,7 +642,7 @@
 
     .prow strong small {
       display: block;
-      font-family: Inter, sans-serif;
+      font-family: var(--body, Inter, sans-serif);
       letter-spacing: 0;
       color: var(--muted);
       font-size: .72rem
@@ -2101,6 +2101,107 @@
 :root[data-gender="flash"][data-theme="light"]{--bg:#fcf8f0;--bg2:#f5edda;--card:rgba(255,255,255,.9);--card2:rgba(255,255,255,.97);--text:#2a0c0e;--muted:#765d44;--line:rgba(196,20,28,.16);--line2:rgba(196,20,28,.36);--accent:#c4141c;--accent2:#a87400;--red:#c4141c;--red2:#c4141c;--red3:#970f16;--blue:#a87400;--blue2:#c89000;--cell:rgba(196,20,28,.055);--hero:linear-gradient(120deg,#970f16,#c4141c 55%,#de9c0a);--glow1:rgba(196,20,28,.10);--glow2:rgba(168,116,0,.06);--shadow:0 22px 44px -30px rgba(42,12,14,.38),0 1px 0 rgba(255,255,255,.85) inset;--ring-w:rgba(42,12,14,.09);--c7:247,224,225;--c8:253,247,247;--c9:196,20,28}
 :root[data-gender="hulk"][data-theme="light"]{--bg:#f3f8f1;--bg2:#e5efe1;--card:rgba(255,255,255,.9);--card2:rgba(255,255,255,.97);--text:#0e220e;--muted:#4b6647;--line:rgba(31,138,34,.16);--line2:rgba(31,138,34,.36);--accent:#1f8a22;--accent2:#14661a;--red:#1f8a22;--red2:#1f8a22;--red3:#14661a;--blue:#14661a;--blue2:#2fa02f;--cell:rgba(31,138,34,.055);--hero:linear-gradient(120deg,#14661a,#1f8a22 55%,#4cb43a);--glow1:rgba(31,138,34,.10);--glow2:rgba(20,102,26,.06);--shadow:0 22px 44px -30px rgba(14,34,14,.38),0 1px 0 rgba(255,255,255,.85) inset;--ring-w:rgba(14,34,14,.09);--c7:226,240,226;--c8:247,251,247;--c9:31,138,34}
 :root[data-theme="light"] .welcome .wt em,:root[data-theme="light"] .dayhead.issun .dn{text-shadow:none}
+
+    /* ===== Combined report button (#rBothBtn): themed, full-width, responsive ===== */
+    .combo {
+      grid-column: 1 / -1;
+      display: flex; align-items: center; gap: 14px;
+      width: 100%; min-height: 64px; padding: 12px 18px;
+      border-radius: 22px; text-align: left; overflow: hidden;
+      border: 1.5px solid transparent;
+      background:
+        linear-gradient(135deg, rgba(var(--c1), .16), rgba(var(--c2), .14)) padding-box,
+        linear-gradient(var(--bg2), var(--bg2)) padding-box,
+        linear-gradient(120deg, var(--red), var(--blue2) 55%, var(--blue)) border-box;
+      box-shadow: 0 14px 30px -16px rgba(var(--c1), .8), 0 1px 0 rgba(255, 255, 255, .08) inset;
+    }
+    .combo::after {
+      content: ""; position: absolute; top: 0; left: -70%; width: 45%; height: 100%;
+      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .22), transparent);
+      transform: skewX(-20deg); transition: left .6s; pointer-events: none;
+    }
+    .combo:hover::after { left: 130% }
+    .combo:hover { border-color: transparent; box-shadow: 0 18px 36px -14px rgba(var(--c1), .95), 0 0 0 1px rgba(var(--c2), .35) }
+    .cb-ic {
+      flex: 0 0 auto; width: 44px; height: 44px; border-radius: 14px;
+      display: grid; place-items: center; font-size: 1.35rem; line-height: 1;
+      background: var(--gold); color: #fff;
+      box-shadow: 0 8px 18px -8px rgba(var(--c1), .9), 0 1px 0 rgba(255, 255, 255, .35) inset;
+    }
+    .cb-ic::before { content: "\1F577\FE0F" }
+    .cb-tx { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px }
+    .cb-tx b { font-weight: 700; font-size: 1.02rem; letter-spacing: .02em; overflow-wrap: anywhere }
+    .cb-tx small { font-size: .78rem; color: var(--muted); letter-spacing: .02em }
+    .cb-ar {
+      flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%;
+      display: grid; place-items: center; font-weight: 700; color: var(--accent2);
+      border: 1px solid var(--line2); background: var(--cell);
+      transition: transform .25s, background .25s, color .25s;
+    }
+    .combo:hover .cb-ar { transform: translateX(4px); background: var(--gold); color: #fff; border-color: transparent }
+    :root[data-gender="girl"] .cb-ic::before { content: "\1F338" }
+    :root[data-gender="bat"] .cb-ic::before { content: "\1F987" }
+    :root[data-gender="iron"] .cb-ic::before { content: "\2699\FE0F" }
+    :root[data-gender="super"] .cb-ic::before { content: "\2605" }
+    :root[data-gender="panther"] .cb-ic::before { content: "\1F43E" }
+    :root[data-gender="thor"] .cb-ic::before { content: "\26A1" }
+    :root[data-gender="lantern"] .cb-ic::before { content: "\1F7E2" }
+    :root[data-gender="aqua"] .cb-ic::before { content: "\1F531" }
+    :root[data-gender="wonder"] .cb-ic::before { content: "\1F6E1\FE0F" }
+    :root[data-gender="flash"] .cb-ic::before { content: "\26A1" }
+    :root[data-gender="hulk"] .cb-ic::before { content: "\1F4A5" }
+    /* per-theme character */
+    :root[data-gender="girl"] .combo, :root[data-gender="aqua"] .combo { border-radius: 28px }
+    :root[data-gender="iron"] .combo, :root[data-gender="panther"] .combo, :root[data-gender="bat"] .combo { border-radius: 16px }
+    :root[data-gender="iron"] .cb-ic, :root[data-gender="panther"] .cb-ic, :root[data-gender="bat"] .cb-ic { border-radius: 10px }
+    :root[data-gender="wonder"] .cb-tx b, :root[data-gender="thor"] .cb-tx b, :root[data-gender="hulk"] .cb-tx b { text-transform: uppercase; letter-spacing: .08em }
+    :root[data-gender="flash"] .combo { clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%); border-radius: 18px 0 0 18px }
+    :root[data-theme="light"] .combo {
+      background:
+        linear-gradient(135deg, rgba(var(--c1), .10), rgba(var(--c2), .09)) padding-box,
+        linear-gradient(#fff, #fff) padding-box,
+        linear-gradient(120deg, var(--red), var(--blue2) 55%, var(--blue)) border-box;
+      box-shadow: 0 12px 26px -16px rgba(var(--c1), .6);
+    }
+    :root[data-theme="light"] .cb-tx small { color: var(--muted) }
+    /* devices */
+    @media (max-width: 620px) {
+      .combo { min-height: 60px; padding: 10px 14px; gap: 12px; border-radius: 18px }
+      .cb-ic { width: 40px; height: 40px; font-size: 1.2rem; border-radius: 12px }
+      .cb-tx b { font-size: .96rem }
+      .cb-tx small { font-size: .74rem }
+      .cb-ar { width: 28px; height: 28px }
+    }
+    @media (max-width: 360px) { .cb-ar { display: none } }
+    @media (pointer: coarse) { .combo { min-height: 64px } }
+    @media (prefers-reduced-motion: reduce) { .combo::after, .cb-ar { transition: none } }
+
+    /* Navbar 3D icons (same footprint as the old emoji) */
+    .nav button b.ni { display: inline-block; width: 1.2em; height: 1.2em; vertical-align: middle; line-height: 1; margin-top: -.1em }
+    .nav button b.ni svg { width: 100%; height: 100%; display: block; overflow: visible; filter: drop-shadow(0 1.5px 1.5px rgba(0, 0, 0, .35)); transition: transform .2s }
+    .nav button:hover b.ni svg { transform: translateY(-1px) scale(1.06) }
+    .nav button.on b.ni svg { filter: drop-shadow(0 1.5px 2px rgba(0, 0, 0, .45)) }
+    :root[data-theme="light"] .nav button:not(.on) b.ni svg { filter: drop-shadow(0 1.5px 1.5px rgba(10, 26, 74, .28)) }
+    @media (prefers-reduced-motion: reduce) { .nav button b.ni svg { transition: none } }
+
+    /* ===== Per-theme fonts: --head (titles, numbers), --comic (labels, chips), --body (all text) ===== */
+    :root, :root[data-gender="boy"] { --head: "Bebas Neue",Impact,"Arial Narrow",sans-serif; --comic: "Bangers","Bebas Neue",Impact,sans-serif; --body: "Rubik",Inter,system-ui,sans-serif }
+    :root[data-gender="girl"] { --head: "Playfair Display",Georgia,serif; --comic: "Dancing Script","Playfair Display",cursive; --body: "Quicksand",Inter,system-ui,sans-serif }
+    :root[data-gender="bat"] { --head: "Oswald","Bebas Neue",Impact,sans-serif; --comic: "Teko","Oswald",Impact,sans-serif; --body: "Barlow",Inter,system-ui,sans-serif }
+    :root[data-gender="iron"] { --head: "Orbitron","Rajdhani",sans-serif; --comic: "Rajdhani","Orbitron",sans-serif; --body: "Exo 2",Inter,system-ui,sans-serif }
+    :root[data-gender="super"] { --head: "Anton","Bebas Neue",Impact,sans-serif; --comic: "Oswald","Anton",Impact,sans-serif; --body: "Poppins",Inter,system-ui,sans-serif }
+    :root[data-gender="panther"] { --head: "Marcellus","Cinzel",Georgia,serif; --comic: "Cinzel","Marcellus",Georgia,serif; --body: "Raleway",Inter,system-ui,sans-serif }
+    :root[data-gender="thor"] { --head: "Staatliches","Bebas Neue",Impact,sans-serif; --comic: "Teko","Staatliches",Impact,sans-serif; --body: "Saira",Inter,system-ui,sans-serif }
+    :root[data-gender="lantern"] { --head: "Audiowide","Orbitron",sans-serif; --comic: "Rajdhani","Audiowide",sans-serif; --body: "Titillium Web",Inter,system-ui,sans-serif }
+    :root[data-gender="aqua"] { --head: "Philosopher","Marcellus",Georgia,serif; --comic: "Marcellus","Philosopher",Georgia,serif; --body: "Nunito",Inter,system-ui,sans-serif }
+    :root[data-gender="wonder"] { --head: "Cinzel","Marcellus",Georgia,serif; --comic: "Cormorant SC","Cinzel",Georgia,serif; --body: "Lora",Georgia,serif }
+    :root[data-gender="flash"] { --head: "Russo One","Bebas Neue",Impact,sans-serif; --comic: "Teko","Russo One",Impact,sans-serif; --body: "Kanit",Inter,system-ui,sans-serif }
+    :root[data-gender="hulk"] { --head: "Bungee","Bangers",Impact,sans-serif; --comic: "Bangers","Bungee",Impact,sans-serif; --body: "Chakra Petch",Inter,system-ui,sans-serif }
+    /* wide display fonts: keep the big title on one line on phones */
+    :root[data-gender="iron"] h1, :root[data-gender="lantern"] h1, :root[data-gender="flash"] h1, :root[data-gender="hulk"] h1 { font-size: clamp(1.7rem, 5vw, 2.7rem); line-height: 1.05 }
+    :root[data-gender="hulk"] h2, :root[data-gender="hulk"] h3, :root[data-gender="lantern"] h2, :root[data-gender="lantern"] h3, :root[data-gender="iron"] h2, :root[data-gender="iron"] h3 { letter-spacing: .02em }
+    /* serif themes read best with regular-weight titles and slightly tighter tracking */
+    :root[data-gender="girl"] h2, :root[data-gender="girl"] h3, :root[data-gender="wonder"] h2, :root[data-gender="wonder"] h3, :root[data-gender="aqua"] h2, :root[data-gender="aqua"] h3, :root[data-gender="panther"] h2, :root[data-gender="panther"] h3 { letter-spacing: .02em }
 </style>
 </head>
 
@@ -2205,7 +2306,7 @@
       </div>
       <button id="theme" aria-label="Toggle theme">◐ Theme</button>
     </header>
-    <nav class="nav noprint" id="nav" aria-label="Sections"><button type="button" data-go="dashboard"><b>🏠</b> <span>Dashboard</span></button><button type="button" data-go="tracker"><b>✅</b> <span>Daily tracker</span></button><button type="button" data-go="goals"><b>🎯</b> <span>Goals</span></button><button type="button" data-go="calendar"><b>📅</b> <span>All days</span></button><button type="button" data-go="reports"><b>📊</b> <span>Reports</span></button><button type="button" data-go="settings"><b>⚙️</b> <span>Settings</span></button></nav><div class="view" id="v-dashboard"><section class="card welcome" aria-label="Welcome"><svg class="bigpet" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 50C32 36 32 12 50 2C68 12 68 36 50 50Z" transform="rotate(0 50 50)"/><path d="M50 50C32 36 32 12 50 2C68 12 68 36 50 50Z" transform="rotate(45 50 50)"/><path d="M50 50C32 36 32 12 50 2C68 12 68 36 50 50Z" transform="rotate(90 50 50)"/><path d="M50 50C32 36 32 12 50 2C68 12 68 36 50 50Z" transform="rotate(135 50 50)"/><path d="M50 50C32 36 32 12 50 2C68 12 68 36 50 50Z" transform="rotate(180 50 50)"/><path d="M50 50C32 36 32 12 50 2C68 12 68 36 50 50Z" transform="rotate(225 50 50)"/><path d="M50 50C32 36 32 12 50 2C68 12 68 36 50 50Z" transform="rotate(270 50 50)"/><path d="M50 50C32 36 32 12 50 2C68 12 68 36 50 50Z" transform="rotate(315 50 50)"/></svg><svg class="bigweb" viewBox="0 0 100 100" aria-hidden="true">
+    <nav class="nav noprint" id="nav" aria-label="Sections"><button type="button" data-go="dashboard"><b class="ni"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="nvA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8cc6ff"/><stop offset="1" stop-color="#2563eb"/></linearGradient><linearGradient id="nvB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ff0dd"/><stop offset="1" stop-color="#0d9488"/></linearGradient><linearGradient id="nvC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc58a"/><stop offset="1" stop-color="#ea580c"/></linearGradient><linearGradient id="nvD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d2c4ff"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><rect x="2" y="2.8" width="9" height="9" rx="2.4" fill="#1e3a8a"/><rect x="2" y="1.5" width="9" height="9" rx="2.4" fill="url(#nvA)"/><path d="M4 3.2h4.6" stroke="#fff" stroke-opacity=".6" stroke-width="1.2" stroke-linecap="round"/><rect x="13" y="2.8" width="9" height="9" rx="2.4" fill="#115e59"/><rect x="13" y="1.5" width="9" height="9" rx="2.4" fill="url(#nvB)"/><path d="M15 3.2h4.6" stroke="#fff" stroke-opacity=".6" stroke-width="1.2" stroke-linecap="round"/><rect x="2" y="13.5" width="9" height="9" rx="2.4" fill="#9a3412"/><rect x="2" y="12.2" width="9" height="9" rx="2.4" fill="url(#nvC)"/><path d="M4 13.899999999999999h4.6" stroke="#fff" stroke-opacity=".6" stroke-width="1.2" stroke-linecap="round"/><rect x="13" y="13.5" width="9" height="9" rx="2.4" fill="#5b21b6"/><rect x="13" y="12.2" width="9" height="9" rx="2.4" fill="url(#nvD)"/><path d="M15 13.899999999999999h4.6" stroke="#fff" stroke-opacity=".6" stroke-width="1.2" stroke-linecap="round"/></svg></b> <span>Dashboard</span></button><button type="button" data-go="tracker"><b class="ni"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="nvG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bf2c4"/><stop offset=".5" stop-color="#10b981"/><stop offset="1" stop-color="#047857"/></linearGradient></defs><rect x="2.5" y="4.2" width="19" height="19" rx="5.2" fill="#065f46"/><rect x="2.5" y="2" width="19" height="19" rx="5.2" fill="url(#nvG)"/><path d="M5.5 4.1h13" stroke="#fff" stroke-opacity=".5" stroke-width="1.3" stroke-linecap="round"/><path d="M7 12.4l3.5 3.6 6.6-7.2" fill="none" stroke="#064e3b" stroke-opacity=".45" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 .9)"/><path d="M7 12.4l3.5 3.6 6.6-7.2" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></b> <span>Daily tracker</span></button><button type="button" data-go="goals"><b class="ni"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="nvR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a8a"/><stop offset=".5" stop-color="#ef4444"/><stop offset="1" stop-color="#b91c1c"/></linearGradient><linearGradient id="nvW" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e2e8f0"/></linearGradient><linearGradient id="nvY" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs><circle cx="11" cy="13.3" r="9.6" fill="#7f1d1d"/><circle cx="11" cy="12" r="9.6" fill="url(#nvR)"/><circle cx="11" cy="12" r="6.6" fill="url(#nvW)"/><circle cx="11" cy="12" r="4.2" fill="url(#nvR)"/><circle cx="11" cy="12" r="2" fill="url(#nvW)"/><path d="M5.2 6.2a8 8 0 0 1 4.6-2.7" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round"/><path d="M11.6 11.4L20.2 3" stroke="#92400e" stroke-opacity=".5" stroke-width="2" stroke-linecap="round" transform="translate(.5 .9)"/><path d="M11.6 11.4L20.2 3" stroke="url(#nvY)" stroke-width="1.9" stroke-linecap="round"/><path d="M18.2 1.6l.3 3.1 3.1.3 1.4-1.5-2.6-.5-.5-2.6z" fill="#fff" stroke="#cbd5e1" stroke-width=".5" stroke-linejoin="round"/></svg></b> <span>Goals</span></button><button type="button" data-go="calendar"><b class="ni"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="nvP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d5def0"/></linearGradient><linearGradient id="nvH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8fa3"/><stop offset="1" stop-color="#e11d48"/></linearGradient><linearGradient id="nvO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdba74"/><stop offset="1" stop-color="#ea580c"/></linearGradient></defs><rect x="2.5" y="5.2" width="19" height="18" rx="4.2" fill="#7a8aa8"/><rect x="2.5" y="3.6" width="19" height="18" rx="4.2" fill="url(#nvP)"/><path d="M2.5 7.8a4.2 4.2 0 0 1 4.2-4.2h10.6a4.2 4.2 0 0 1 4.2 4.2v1.6h-19z" fill="url(#nvH)"/><path d="M5 4.9h8" stroke="#fff" stroke-opacity=".55" stroke-width="1.1" stroke-linecap="round"/><rect x="6.6" y="1.2" width="2.2" height="4.6" rx="1.1" fill="#475569"/><rect x="15.2" y="1.2" width="2.2" height="4.6" rx="1.1" fill="#475569"/><circle cx="7.6" cy="13.2" r="1.3" fill="#3b82f6"/><circle cx="12" cy="13.2" r="1.3" fill="#3b82f6"/><circle cx="16.4" cy="13.2" r="1.3" fill="#3b82f6"/><circle cx="7.6" cy="17.6" r="1.3" fill="#3b82f6"/><circle cx="12" cy="17.6" r="1.4" fill="url(#nvO)"/><circle cx="16.4" cy="17.6" r="1.3" fill="#94a3b8"/></svg></b> <span>All days</span></button><button type="button" data-go="reports"><b class="ni"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="nvb1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8cc6ff"/><stop offset="1" stop-color="#2563eb"/></linearGradient><linearGradient id="nvb2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d2c4ff"/><stop offset="1" stop-color="#7c3aed"/></linearGradient><linearGradient id="nvb3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffc58a"/><stop offset="1" stop-color="#ea580c"/></linearGradient></defs><rect x="2.2" y="13" width="4.5" height="9" rx=".6" fill="url(#nvb1)"/><path d="M6.7 13l1.5 -1.2 v9 l-1.5 1.2 z" fill="#1e40af"/><path d="M2.2 13l1.5 -1.2 h4.5 l-1.5 1.2 z" fill="#bfdbfe"/><rect x="8.9" y="8.2" width="4.5" height="13.8" rx=".6" fill="url(#nvb2)"/><path d="M13.4 8.2l1.5 -1.2 v13.8 l-1.5 1.2 z" fill="#5b21b6"/><path d="M8.9 8.2l1.5 -1.2 h4.5 l-1.5 1.2 z" fill="#e0d7ff"/><rect x="15.6" y="4" width="4.5" height="18.7" rx=".6" fill="url(#nvb3)"/><path d="M20.1 4l1.5 -1.2 v18.7 l-1.5 1.2 z" fill="#9a3412"/><path d="M15.6 4l1.5 -1.2 h4.5 l-1.5 1.2 z" fill="#fed7aa"/><path d="M1.6 22.9h20.6" stroke="#94a3b8" stroke-width="1.2" stroke-linecap="round"/></svg></b> <span>Reports</span></button><button type="button" data-go="settings"><b class="ni"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="nvS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2e8f0"/><stop offset=".5" stop-color="#94a3b8"/><stop offset="1" stop-color="#64748b"/></linearGradient><g id="nvGear"><circle cx="12" cy="12" r="7.6"/><rect x="10.2" y="1.2" width="3.6" height="5" rx="1.1" transform="rotate(0 12 12)"/><rect x="10.2" y="1.2" width="3.6" height="5" rx="1.1" transform="rotate(45 12 12)"/><rect x="10.2" y="1.2" width="3.6" height="5" rx="1.1" transform="rotate(90 12 12)"/><rect x="10.2" y="1.2" width="3.6" height="5" rx="1.1" transform="rotate(135 12 12)"/><rect x="10.2" y="1.2" width="3.6" height="5" rx="1.1" transform="rotate(180 12 12)"/><rect x="10.2" y="1.2" width="3.6" height="5" rx="1.1" transform="rotate(225 12 12)"/><rect x="10.2" y="1.2" width="3.6" height="5" rx="1.1" transform="rotate(270 12 12)"/><rect x="10.2" y="1.2" width="3.6" height="5" rx="1.1" transform="rotate(315 12 12)"/></g></defs><use href="#nvGear" transform="translate(0 1.3)" fill="#334155"/><use href="#nvGear" fill="url(#nvS)"/><circle cx="12" cy="12" r="3.3" fill="#1e293b"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width=".7"/><path d="M6.4 8.4a6.6 6.6 0 0 1 3-2.6" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.1" stroke-linecap="round"/></svg></b> <span>Settings</span></button></nav><div class="view" id="v-dashboard"><section class="card welcome" aria-label="Welcome"><svg class="bigpet" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 50C32 36 32 12 50 2C68 12 68 36 50 50Z" transform="rotate(0 50 50)"/><path d="M50 50C32 36 32 12 50 2C68 12 68 36 50 50Z" transform="rotate(45 50 50)"/><path d="M50 50C32 36 32 12 50 2C68 12 68 36 50 50Z" transform="rotate(90 50 50)"/><path d="M50 50C32 36 32 12 50 2C68 12 68 36 50 50Z" transform="rotate(135 50 50)"/><path d="M50 50C32 36 32 12 50 2C68 12 68 36 50 50Z" transform="rotate(180 50 50)"/><path d="M50 50C32 36 32 12 50 2C68 12 68 36 50 50Z" transform="rotate(225 50 50)"/><path d="M50 50C32 36 32 12 50 2C68 12 68 36 50 50Z" transform="rotate(270 50 50)"/><path d="M50 50C32 36 32 12 50 2C68 12 68 36 50 50Z" transform="rotate(315 50 50)"/></svg><svg class="bigweb" viewBox="0 0 100 100" aria-hidden="true">
         <path d="M50 50L100.0 50.0" />
         <path d="M50 50L93.3 75.0" />
         <path d="M50 50L75.0 93.3" />
@@ -2283,7 +2384,7 @@
       <div class="mgrid" id="ms"></div>
     </section>
     
-    </div><div class="view" id="v-reports" hidden><section class="card"><div class="row"><h2>Report generation</h2></div><p class="sub">Build a detailed report of your habits, your goals or both. Pick individual habits and goals inside the report, then print it as a PDF or copy it as text.</p><div class="rgrid" id="repSnap"></div><div class="actions"><button class="primary" id="report">★ Habits report</button><button id="rGoalsBtn">🎯 Goals report</button><button id="rBothBtn">Habits + goals report</button><button id="rShortBtn" hidden style="grid-column:1/-1">⏱ Short-term habits report</button></div></section></div><div class="view" id="v-settings" hidden><section class="card"><h2>Settings &amp; data</h2><p class="sub">Journey dates, rest day, backup and your habit list.</p><div class="foot" style="margin-top:14px"><button id="manage2">＋ Add / remove habits</button>
+    </div><div class="view" id="v-reports" hidden><section class="card"><div class="row"><h2>Report generation</h2></div><p class="sub">Build a detailed report of your habits, your goals or both. Pick individual habits and goals inside the report, then print it as a PDF or copy it as text.</p><div class="rgrid" id="repSnap"></div><div class="actions"><button class="primary" id="report">★ Habits report</button><button id="rGoalsBtn">🎯 Goals report</button><button id="rBothBtn" class="combo" type="button"><span class="cb-ic" aria-hidden="true"></span><span class="cb-tx"><b>Habits + goals report</b><small>Both in one combined report</small></span><span class="cb-ar" aria-hidden="true">→</span></button><button id="rShortBtn" hidden style="grid-column:1/-1">⏱ Short-term habits report</button></div></section></div><div class="view" id="v-settings" hidden><section class="card"><h2>Settings &amp; data</h2><p class="sub">Journey dates, rest day, backup and your habit list.</p><div class="foot" style="margin-top:14px"><button id="manage2">＋ Add / remove habits</button>
       
       <button id="export">Export backup</button>
       <button id="cfg">Change dates</button>
@@ -2661,7 +2762,7 @@
       }
       if (S.habits.length >= 20) { toast("Maximum 20 habits"); return }
       const o = { id: "h" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), name: n, desc, ic: rd ? rd.value : "⭐" }; if (plan) o.plan = plan;
-      S.habits.push(o); save(); resetForm(); drawHM(); hdr(); render(); toast("Habit added")
+      S.habits.push(o); save(); resetForm(); drawHM(); hdr(); render(); toast("Habit added"); if (window.__actLoad) window.__actLoad()
     }
     function delHabit(id) {
       const h = S.habits.find(q => q.id === id); if (!h || h.locked) return;
@@ -2914,6 +3015,12 @@
     }
     function saveGoal() {
       const name = $("gN").value.trim().slice(0, 60); if (!name) { toast("Enter a goal name"); return }
+      const nk = x => String(x || "").trim().replace(/\s+/g, " ").toLowerCase();
+      const dup = G().find(q => q.id !== GE && nk(q.name) === nk(name));
+      if (dup) {
+        const gi = $("gN"); gi.style.borderColor = "var(--red2)"; gi.style.boxShadow = "0 0 0 3px rgba(var(--c1), .3)"; gi.focus(); gi.select();
+        toast("⚠ A goal named “" + dup.name + "” already exists. Please choose a different name."); return
+      }
       const s = Math.round(+$("gS").value), n = Math.round(+$("gL").value);
       if (!(s >= 1 && s <= N)) { toast("Start day must be between 1 and " + N); return }
       if (!(n >= 1)) { toast("Enter how many days you need"); return }
@@ -2923,10 +3030,11 @@
       const hid = $("gH").value || "", ms = hid ? [] : lines.map(x => { const o = oldms.find(m => m.t === x); return { t: x, d: o ? o.d : false } });
       if (old) { const keepP = old.hid && !hid ? gProg(old) : null; Object.assign(old, { name, desc, start: s, due: s + n - 1, ms }); if (hid) old.hid = hid; else { delete old.hid; if (keepP !== null) old.p = keepP } gSync(old) }
       else { if (G().length >= 30) { toast("Maximum 30 goals"); return } G().push({ id: "g" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), name, desc, start: s, due: s + n - 1, ms, p: 0, hid: hid || undefined }) }
-      save(); gm.hidden = true; renderGoals(); toast(old ? "Goal updated" : "Goal added. Clock is ticking!")
+      save(); gm.hidden = true; renderGoals(); toast(old ? "Goal updated" : "Goal added. Clock is ticking!"); if (!old && window.__actLoad) window.__actLoad()
     }
     $("gAdd").onclick = () => openGoal(null); $("gX").onclick = () => { gm.hidden = true }; $("gOK").onclick = saveGoal;
     gm.onclick = e => { if (e.target === gm) gm.hidden = true };
+    $("gN").addEventListener("input", () => { $("gN").style.borderColor = ""; $("gN").style.boxShadow = "" });
     $("gS").oninput = gCalc; $("gL").oninput = gCalc;
     $("gN").addEventListener("keydown", e => { if (e.key === "Enter") saveGoal() });
     document.addEventListener("keydown", e => { if (e.key === "Escape") gm.hidden = true });
@@ -2981,6 +3089,15 @@
           boot.classList.remove("navout"); boot.classList.add("navin"); boot.classList.remove("gone");
           /* total 0.4s: 0.25s solid + 0.15s fade-out */
           navT1 = setTimeout(function () { boot.classList.remove("navin"); boot.classList.add("navout", "gone"); navT2 = setTimeout(function () { boot.classList.remove("navout") }, 200) }, 400 - 150);
+        };
+        /* Action loader: the same themed loader for 1 second, used only when a habit or goal is added */
+        window.__actLoad = function () {
+          if (!boot || !introDone) return;
+          if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+          clearTimeout(navT1); clearTimeout(navT2);
+          boot.classList.remove("navout"); boot.classList.add("navin"); boot.classList.remove("gone");
+          /* total 1s: 0.85s solid + 0.15s fade-out */
+          navT1 = setTimeout(function () { boot.classList.remove("navin"); boot.classList.add("navout", "gone"); navT2 = setTimeout(function () { boot.classList.remove("navout") }, 200) }, 850);
         };
         /* Intro lasts 3 seconds from page start: the .6s fade begins at 2.4s so the dashboard is fully visible at 3s */
         var INTRO_MS = 3000, FADE_MS = 600;
