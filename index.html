@@ -8,10 +8,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Journey Tracker . Spider-Verse Command Center</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bangers&family=Rubik:wght@400;500;600&family=Playfair+Display:wght@400;600;700&family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&family=Oswald:wght@400;500;600&family=Teko:wght@500;600&family=Barlow:wght@400;500;600&family=Orbitron:wght@400;600;700&family=Rajdhani:wght@500;600;700&family=Exo+2:wght@400;500;600&family=Anton&family=Poppins:wght@400;500;600&family=Marcellus&family=Cinzel:wght@400;600;700&family=Raleway:wght@400;500;600&family=Staatliches&family=Saira:wght@400;500;600&family=Audiowide&family=Titillium+Web:wght@400;600&family=Philosopher:wght@400;700&family=Nunito:wght@400;500;600;700&family=Cormorant+SC:wght@500;600;700&family=Lora:wght@400;500;600&family=Russo+One&family=Kanit:wght@400;500;600&family=Bungee&family=Chakra+Petch:wght@400;500;600&display=swap"
-    rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <script>try{var gv=localStorage.getItem("journey90:gender");if(["girl","bat","iron","super","panther","thor","lantern","aqua","wonder","flash","hulk"].indexOf(gv)>-1)document.documentElement.setAttribute("data-gender",gv)}catch(e){}window.themeKey=function(){return document.documentElement.getAttribute("data-gender")||"boy"};window.isG=function(){return document.documentElement.getAttribute("data-gender")==="girl"}</script>
+  <script>
+/* Lite mode: auto for weak devices, manual override in Settings. Keys: journey90:lite ("1"/"0", absent = auto), journey90:liteauto ("1" once the speed check trips). */
+(function(){
+var R=document.documentElement,c=navigator.connection||{};
+function g(k){try{return localStorage.getItem(k)}catch(e){return null}}
+window.__lite=function(){return R.classList.contains("lite")};
+window.__applyLite=function(){var p=g("journey90:lite"),weak=(navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2)||/^(slow-)?2g$/.test(c.effectiveType||"")||g("journey90:liteauto")==="1";
+R.classList.toggle("lite",p==="1"||(p!=="0"&&!!weak))};
+window.__applyLite();
+document.addEventListener("visibilitychange",function(){R.classList.toggle("hid",document.hidden)});
+})();
+  </script>
+<script>
+/* Per-theme font loader: loads only the fonts the active theme uses (was: all 29 families at once, render-blocking). */
+(function(){
+var SP={"Bebas Neue":"Bebas+Neue","Bangers":"Bangers","Rubik":"Rubik:wght@400;500;600","Playfair Display":"Playfair+Display:wght@400;600;700","Dancing Script":"Dancing+Script:wght@600;700","Quicksand":"Quicksand:wght@400;500;600;700","Oswald":"Oswald:wght@400;500;600","Teko":"Teko:wght@500;600","Barlow":"Barlow:wght@400;500;600","Orbitron":"Orbitron:wght@400;600;700","Rajdhani":"Rajdhani:wght@500;600;700","Exo 2":"Exo+2:wght@400;500;600","Anton":"Anton","Poppins":"Poppins:wght@400;500;600","Marcellus":"Marcellus","Cinzel":"Cinzel:wght@400;600;700","Raleway":"Raleway:wght@400;500;600","Staatliches":"Staatliches","Saira":"Saira:wght@400;500;600","Audiowide":"Audiowide","Titillium Web":"Titillium+Web:wght@400;600","Philosopher":"Philosopher:wght@400;700","Nunito":"Nunito:wght@400;500;600;700","Cormorant SC":"Cormorant+SC:wght@500;600;700","Lora":"Lora:wght@400;500;600","Russo One":"Russo+One","Kanit":"Kanit:wght@400;500;600","Bungee":"Bungee","Chakra Petch":"Chakra+Petch:wght@400;500;600"},TH={"boy":["Bebas Neue","Bangers"],"girl":["Playfair Display","Dancing Script","Quicksand"],"bat":["Oswald","Teko","Barlow"],"iron":["Orbitron","Rajdhani","Exo 2"],"super":["Anton","Oswald","Poppins"],"panther":["Marcellus","Cinzel","Raleway"],"thor":["Staatliches","Teko","Saira"],"lantern":["Audiowide","Rajdhani","Titillium Web"],"aqua":["Philosopher","Marcellus","Nunito"],"wonder":["Cinzel","Cormorant SC","Lora"],"flash":["Russo One","Teko","Kanit"],"hulk":["Bungee","Bangers","Chakra Petch"]},done={};
+function load(){var k=(window.themeKey&&window.themeKey())||"boy",a=TH[k]||TH.boy,need=a.filter(function(n){return!done[n]});
+if(!need.length)return;need.forEach(function(n){done[n]=1});
+var l=document.createElement("link");l.rel="stylesheet";
+l.href="https://fonts.googleapis.com/css2?family="+need.map(function(n){return SP[n]}).join("&family=")+"&display=swap";
+document.head.appendChild(l)}
+load();
+try{new MutationObserver(load).observe(document.documentElement,{attributes:true,attributeFilter:["data-gender"]})}catch(e){}
+})();
+</script>
   <style>
     /* ============ SPIDER-VERSE COMMAND CENTER THEME ============ */
     :root {
@@ -2509,6 +2532,18 @@
 ::view-transition-new(twipe){animation:none;mix-blend-mode:normal}
 @media print{#twipe{display:none}}
   </style>
+  <style id="lite-css">
+/* ===== LITE MODE + background-tab pause (performance); screen only so printing the report is unchanged ===== */
+@media screen{
+html.hid *,html.hid *::before,html.hid *::after{animation-play-state:paused !important}
+html.lite *,html.lite *::before,html.lite *::after{animation:none !important;transition:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;filter:none !important;text-shadow:none !important;will-change:auto !important}
+html.lite body{background-attachment:scroll !important}
+html.lite body::after,html.lite .webbg::before,html.lite .webbg::after,html.lite .card::after{display:none !important}
+html.lite .card:not(.glow){box-shadow:0 0 0 1px var(--line) !important}
+html.lite .nav,html.lite .site-foot{background:var(--bg2) !important}
+html.lite .modal{background:rgba(var(--c10,2,3,10),.88) !important}
+}
+</style>
 </head>
 
 <body>
@@ -2696,7 +2731,7 @@
       <button id="cfg">Change dates</button>
       <button id="wipe">Reset &amp; new journey</button>
     </div>
-    </section><section class="card"><h2>Rest day</h2><p class="sub" id="restNote"></p><div class="fld"><label for="restSel">Weekly rest day</label><select id="restSel" style="width:100%"></select></div></section><section class="card"><h2>Appearance</h2><p class="sub">Use the Theme button at the top for light or dark mode. Open the menu below and pick the look you want.</p><div class="gswitch noprint"><button id="gender" class="primary" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="tmenu">🎨 Change appearance ▾</button></div><div class="tmenu noprint" id="tmenu" role="menu" aria-label="Appearance" hidden></div></section>
+    </section><section class="card"><h2>Rest day</h2><p class="sub" id="restNote"></p><div class="fld"><label for="restSel">Weekly rest day</label><select id="restSel" style="width:100%"></select></div></section><section class="card"><h2>Performance</h2><p class="sub">Lite mode turns off blur, glow and background animations so the app stays smooth on slow phones. Auto switches it on for weak devices. This setting is saved on this device only.</p><div class="fld"><label for="liteSel">Lite mode</label><select id="liteSel" style="width:100%"><option value="auto">Auto (recommended)</option><option value="1">On (fastest)</option><option value="0">Off (full effects)</option></select></div></section><section class="card"><h2>Appearance</h2><p class="sub">Use the Theme button at the top for light or dark mode. Open the menu below and pick the look you want.</p><div class="gswitch noprint"><button id="gender" class="primary" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="tmenu">🎨 Change appearance ▾</button></div><div class="tmenu noprint" id="tmenu" role="menu" aria-label="Appearance" hidden></div></section>
 <footer class="site-foot noprint" aria-label="Contact">
       <p class="sf-name">Muhammad Faizan</p>
       <p class="sf-sub">Get in touch</p>
@@ -3011,7 +3046,7 @@
     function celebrate(o, big) {
       const k = window.themeKey ? window.themeKey() : "boy";
       if (!FXT[k] || !document.body.animate) return;
-      if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if ((window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) || (window.__lite && window.__lite())) return;
       const now = Date.now(); if (now - fxLast < 120) return; fxLast = now;
       o = o || cpt();
       let L = document.getElementById("fx"); if (!L) { L = document.createElement("div"); L.id = "fx"; L.setAttribute("aria-hidden", "true"); document.body.appendChild(L) }
@@ -3555,7 +3590,7 @@
         /* Action loader: the same themed loader for 1 second, used only when a habit or goal is added */
         window.__actLoad = function () {
           if (!boot || !introDone) return;
-          if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+          if ((window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) || (window.__lite && window.__lite())) return;
           clearTimeout(navT1); clearTimeout(navT2);
           boot.classList.remove("navout"); boot.classList.add("navin"); boot.classList.remove("gone");
           /* total 1s: 0.85s solid + 0.15s fade-out */
@@ -3629,7 +3664,7 @@ if(push!==false){try{history.replaceState(null,'','#'+v)}catch(e){}}
 navReveal();if(v==='reports')snap();if(v==='dashboard')$('qGoals').textContent=$('gSum').textContent;
 /* section is visible now, so its full height exists: restore where the user left it (navbar clicks) or open at top */
 window.scrollTo({top:restore?(POS[v]||0):0,left:0,behavior:'instant'})}
-const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce=(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||(window.__lite&&window.__lite());
 if(!ready||reduce||cv===v){apply();return}
 const R=document.documentElement;R.classList.add('vtsec');
 if(document.startViewTransition){try{const id=window.__vtN=(window.__vtN||0)+1,t=document.startViewTransition(apply);t.ready.catch(()=>{});t.updateCallbackDone.catch(()=>{});t.finished.catch(()=>{}).then(()=>{if(id===window.__vtN)R.classList.remove('vtsec')});return}catch(x){}}
@@ -3735,7 +3770,7 @@ function wipeFx(){
   else{c.style.background=band;kf=[{transform:"translateX(-115%)"},{transform:"translateX(115%)"}]}
   var a=c.animate(kf,o);a.onfinish=a.oncancel=function(){w.remove()};setTimeout(function(){w.remove()},1500)
  }catch(e){}}
-function swap(fn){var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function swap(fn){var rm=(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)||(window.__lite&&window.__lite());
  if(rm){fn();return}
  var f2=function(){fn();wipeFx()};
  if(document.startViewTransition){try{var vt=document.startViewTransition(f2);vt.ready.catch(function(){});vt.updateCallbackDone.catch(function(){});vt.finished.catch(function(){});return}catch(x){}}
@@ -3748,6 +3783,33 @@ menu.addEventListener("click",function(e){var o=e.target.closest(".topt");if(!o)
 menu.addEventListener("keydown",function(e){if(e.key!=="ArrowDown"&&e.key!=="ArrowUp")return;e.preventDefault();var it=[].slice.call(menu.querySelectorAll(".topt")),i=it.indexOf(document.activeElement);i=(i+(e.key==="ArrowDown"?1:-1)+it.length)%it.length;it[i].focus()});
 document.addEventListener("click",function(e){if(!menu.hidden&&!menu.contains(e.target)&&!btn.contains(e.target))setMenu(false)});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!menu.hidden){setMenu(false);btn.focus()}});
+})();
+</script>
+<script>
+(function(){
+function g(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function st(k,v){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}}
+var sel=document.getElementById("liteSel"),p=g("journey90:lite");
+if(sel){sel.value=(p==="1"||p==="0")?p:"auto";
+sel.addEventListener("change",function(){
+ if(sel.value==="auto"){st("journey90:lite",null);st("journey90:liteauto",null)}else st("journey90:lite",sel.value);
+ window.__applyLite();
+ if(typeof toast==="function")toast("Lite mode: "+(sel.value==="auto"?"Auto":sel.value==="1"?"On":"Off"))})}
+/* one-time speed check: only in Auto, only while the tab stays visible; if the page runs under ~26 fps, switch Lite on and remember it */
+if(p!==null||window.__lite())return;
+var t0=0,last=0,d=[],bad=false;
+function onvis(){if(document.hidden)bad=true}
+document.addEventListener("visibilitychange",onvis);
+function tick(t){if(bad||window.__lite())return finish();
+ if(last)d.push(t-last);last=t;
+ if(d.length<45)return requestAnimationFrame(tick);
+ d.sort(function(a,b){return a-b});
+ var med=d[d.length>>1];
+ if(med>38){st("journey90:liteauto","1");window.__applyLite();if(typeof toast==="function")toast("Lite mode turned on to keep things smooth. Change it in Settings.")}
+ finish()}
+function finish(){document.removeEventListener("visibilitychange",onvis)}
+function start(){if(document.hidden||!window.requestAnimationFrame)return;requestAnimationFrame(tick)}
+window.addEventListener("load",function(){setTimeout(start,3500)});
 })();
 </script>
 </body>
